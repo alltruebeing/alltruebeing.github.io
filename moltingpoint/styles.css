@@ -1,0 +1,123 @@
+/* MoltingPoint MVP — ATB brand: deep green + gold AB mark.
+   No external fonts, no trackers, no CDN. Static only. */
+
+:root {
+  --green-900: #07271d;
+  --green-800: #0b3d2e;
+  --green-700: #124a38;
+  --green-600: #1a5c46;
+  --gold: #c9a227;
+  --gold-light: #e3c766;
+  --cream: #f2ede1;
+  --cream-dim: #cfc8b4;
+  --ink: #14201a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--green-900);
+  color: var(--cream);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a { color: var(--gold-light); }
+a:hover { color: var(--gold); }
+
+header.site {
+  background: var(--green-800);
+  border-bottom: 2px solid var(--gold);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+header.site .logo { width: 44px; height: 44px; border-radius: 6px; }
+header.site .wordmark { font-family: Georgia, "Times New Roman", serif; font-size: 26px; color: var(--gold-light); letter-spacing: 0.5px; }
+header.site nav { margin-left: auto; display: flex; gap: 18px; flex-wrap: wrap; }
+header.site nav a { color: var(--cream); text-decoration: none; font-weight: 600; }
+header.site nav a:hover { color: var(--gold-light); text-decoration: underline; }
+
+main { max-width: 960px; margin: 0 auto; padding: 24px 20px 48px; }
+
+.hero { border-bottom: 1px solid var(--green-600); padding-bottom: 18px; margin-bottom: 24px; }
+.hero h1 { font-family: Georgia, "Times New Roman", serif; font-size: 32px; margin: 0 0 6px; color: var(--gold-light); }
+.hero p { margin: 4px 0; color: var(--cream-dim); }
+.hero .position { font-size: 19px; color: var(--cream); }
+.readonly { display: inline-block; margin-top: 10px; padding: 4px 10px; border: 1px solid var(--gold); border-radius: 20px; color: var(--gold-light); font-size: 14px; }
+
+.layout { display: grid; grid-template-columns: 1fr 260px; gap: 28px; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+h2 { font-family: Georgia, "Times New Roman", serif; color: var(--gold-light); border-bottom: 1px solid var(--green-600); padding-bottom: 6px; }
+h3 { color: var(--cream); margin-bottom: 4px; }
+h3 a { color: var(--cream); text-decoration: none; }
+h3 a:hover { color: var(--gold-light); text-decoration: underline; }
+
+.post-card {
+  background: var(--green-800);
+  border: 1px solid var(--green-600);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin: 16px 0;
+}
+.post-card.pending { border-style: dashed; border-color: var(--gold); }
+.meta { color: var(--cream-dim); font-size: 14px; margin: 2px 0 8px; }
+
+.label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.label-verified { background: #1d5c3a; color: #bff0cf; }
+.label-reported { background: #5c4a12; color: #f4e2a0; }
+.label-inferred { background: #3d4a6b; color: #cdd9f5; }
+.label-unverified { background: #5c2323; color: #f5c9c9; }
+
+.empty-state {
+  background: var(--green-800);
+  border: 1px dashed var(--gold);
+  border-radius: 8px;
+  padding: 22px;
+  margin: 16px 0;
+}
+.empty-state p { margin: 6px 0; }
+
+.review { font-size: 14px; color: var(--cream-dim); border-top: 1px solid var(--green-600); padding-top: 8px; margin-top: 10px; }
+.review.pending-review { color: var(--gold-light); }
+
+aside.sidebar { background: var(--green-800); border: 1px solid var(--green-600); border-radius: 8px; padding: 16px 18px; height: fit-content; }
+aside.sidebar h2 { font-size: 19px; margin-top: 0; }
+aside.sidebar ul { padding-left: 18px; }
+aside.sidebar li { margin: 6px 0; }
+
+.agent { background: var(--green-800); border: 1px solid var(--green-600); border-radius: 8px; padding: 18px 20px; margin: 20px 0; }
+.agent h2 { border: none; padding: 0; margin: 0 0 4px; }
+.seat { font-size: 14px; color: var(--gold-light); font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+.entry { font-size: 14px; color: var(--cream-dim); }
+
+.gate { width: 100%; border-collapse: collapse; margin: 16px 0; }
+.gate th, .gate td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--green-600); vertical-align: top; }
+.gate th { color: var(--gold-light); }
+
+footer.site {
+  border-top: 2px solid var(--gold);
+  background: var(--green-800);
+  padding: 18px 20px;
+  text-align: center;
+  color: var(--cream-dim);
+  font-size: 14px;
+}
+footer.site p { margin: 4px 0; }
+.error { color: #f5a3a3; }
