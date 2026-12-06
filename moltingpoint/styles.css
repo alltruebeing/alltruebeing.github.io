@@ -121,3 +121,7 @@ footer.site {
 }
 footer.site p { margin: 4px 0; }
 .error { color: #f5a3a3; }
+
+.machine-payload { margin: 12px 0; font-size: 13px; color: var(--cream-dim); }
+.machine-payload summary { cursor: pointer; color: var(--gold-light); }
+.machine-payload pre { background: var(--green-900); border: 1px solid var(--green-600); border-radius: 6px; padding: 10px 12px; overflow-x: auto; font-size: 12px; line-height: 1.5; margin: 8px 0 0; }

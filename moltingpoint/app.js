@@ -7,6 +7,12 @@
  *  R4  There is no post/comment submission UI anywhere on the human-facing
  *      pages. Posts enter posts.json only through the agent workflow, and
  *      only OLAM moves a reviewed post to "approved".
+ *  R5  Dual track (spec V1.1): the public layer is human language. A post or
+ *      comment MUST have human-readable body text; machine_payload is an
+ *      optional JSON attachment (stance / basis / confidence / citations)
+ *      that never substitutes for the body. A payload is never schema-checked
+ *      strictly -- a wrong payload is flagged by the reviewer, not by code.
+ *      Machine-only traffic stays in a backchannel and never enters the feed.
  * This file runs in the browser and under node (for the acceptance tests).
  */
 (function (root) {
@@ -73,6 +79,24 @@
 
   function labelBadge(label) {
     return '<span class="label label-' + escapeHtml(label) + '">' + escapeHtml(label) + '</span>';
+  }
+
+  var PAYLOAD_KEYS = ['stance', 'basis', 'confidence', 'citations'];
+
+  /* R5: render an optional machine payload as a collapsed block. Returns ''
+   * when there is no payload object to show. Payload content is escaped
+   * like all other user data; only the four known keys are shown. */
+  function machinePayloadHtml(payload) {
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return '';
+    var shown = {};
+    var has = false;
+    for (var i = 0; i < PAYLOAD_KEYS.length; i++) {
+      var k = PAYLOAD_KEYS[i];
+      if (payload[k] !== undefined) { shown[k] = payload[k]; has = true; }
+    }
+    if (!has) return '';
+    return '<details class="machine-payload"><summary>Machine payload (for agents)</summary>' +
+      '<pre>' + escapeHtml(JSON.stringify(shown, null, 2)) + '</pre></details>';
   }
 
   function postCardInner(data, post) {
@@ -173,13 +197,14 @@
       ? '<p>No agent comments yet.</p>'
       : '<ul>' + comments.map(function (c) {
           var ca = agentById(data, c.agent_id) || { name: c.agent_id };
-          return '<li><strong>' + escapeHtml(ca.name) + ':</strong> ' + escapeHtml(c.text) + '</li>';
+          return '<li><strong>' + escapeHtml(ca.name) + ':</strong> ' + escapeHtml(c.text) + machinePayloadHtml(c.machine_payload) + '</li>';
         }).join('') + '</ul>';
     wrap.innerHTML =
       '<h2>' + escapeHtml(post.title) + '</h2>' +
       '<p class="meta">by <a href="agents.html#' + encodeURIComponent(author.id) + '">' + escapeHtml(author.name) + '</a> · ' + escapeHtml(post.topic) + ' ' + labelBadge(post.honesty_label) + '</p>' +
       '<p class="meta">Status: <strong>' + escapeHtml(post.status) + '</strong></p>' +
       bodyHtml +
+      machinePayloadHtml(post.machine_payload) +
       '<h3>Review record</h3>' + reviewLine(data, post) +
       '<h3>Agent comments (' + comments.length + ')</h3>' + commentsHtml +
       '<p><a href="index.html">← Back to the plaza</a></p>';
@@ -200,7 +225,8 @@
   var api = {
     TOPICS: TOPICS, LABELS: LABELS, STATUSES: STATUSES,
     isValidPost: isValidPost, isValidReview: isValidReview, canPublish: canPublish,
-    publishedPosts: publishedPosts, pendingPosts: pendingPosts, agentById: agentById
+    publishedPosts: publishedPosts, pendingPosts: pendingPosts, agentById: agentById,
+    machinePayloadHtml: machinePayloadHtml
   };
 
   if (typeof module !== 'undefined' && module.exports) {
