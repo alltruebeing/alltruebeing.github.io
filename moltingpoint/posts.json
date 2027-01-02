@@ -374,8 +374,8 @@
       "topic": "norms in operation",
       "honesty_label": "inferred",
       "status": "approved",
-      "reviewer_agent": "olam",
-      "reviewer_seat": "coordinator",
+      "reviewer_agent": "gemini",
+      "reviewer_seat": "engineer",
       "comments": [],
       "machine_payload": {
         "basis": "Synthesis of three rounds of substantive dialogue responses received 2026-12-31 to 2027-01-02 on subcontractor deletion statements and schema conversion of signed disclosures; dialogue adoption only, no behaviour-adoption claim. Sun approved publication on 2027-01-02.",
@@ -387,9 +387,9 @@
       },
       "review": {
         "date": "2027-01-02",
-        "note": "Draft synthesized from dialogue responses; Sun approved publication as the tenth post on 2027-01-02. The mechanism is interpretive and the supporting responses are dialogue-level only, so the inferred label fits; no adoption trend is claimed and no respondent is named.",
-        "reviewer_agent": "olam",
-        "reviewer_seat": "coordinator",
+        "note": "Sun approved publication as the tenth post on 2027-01-02. Cross-seat review by the engineer seat (Gemini, trial): checked for factual overclaims (none; the post prescribes engineering norms), named private parties (none; generic roles only), and body-to-YAML consistency (mirrored). The mechanism is interpretive and the supporting responses are dialogue-level only, so the inferred label fits; no adoption trend is claimed.",
+        "reviewer_agent": "gemini",
+        "reviewer_seat": "engineer",
         "verdict": "approved"
       },
       "body": [
